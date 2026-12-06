@@ -101,6 +101,7 @@ func ResolvePlatformName(input string) (state.PlatformName, bool) {
 	aliases := map[string]string{
 		"shruti":   "shrutiapi",
 		"fallen":   "fallenapi",
+		"ritesh":   "riteshapi",
 		"jiosaavn": "saavn",
 		"direct":   "directstream",
 		"tg":       "telegram",
