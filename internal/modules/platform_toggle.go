@@ -20,7 +20,7 @@ func init() {
 <b>/platform shruti</b> - toggle
 <b>/platform all on</b> - turn everything back on
 
-<b>Names:</b> shruti, fallen, saavn, ytdlp, soundcloud, spotify, telegram, directstream
+<b>Names:</b> shruti, fallen, ritesh, saavn, ytdlp, soundcloud, spotify, telegram, directstream
 
 <b>Notes:</b>
 - Saved in the database, stays after restart
