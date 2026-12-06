@@ -48,6 +48,8 @@ var (
 	FallenAPIKeys       []string
 	ShrutiAPIURLs       []string
 	ShrutiAPIKeys       []string
+	RiteshAPIURL        string
+	RiteshAPIKeys       []string
 	SaavnAPIURLs        []string
 	DefaultLang         string
 	DurationLimit       int
@@ -142,6 +144,8 @@ func loadConfig() {
 	)
 	ShrutiAPIKeys = getStringSlice("SHRUTI_API_KEY", nil)
 	SaavnAPIURLs = getStringSlice("SAAVN_API_URLS", nil)
+	RiteshAPIURL = getString("RITESH_API_URL", "https://api.riteshyt.in")
+	RiteshAPIKeys = getStringSlice("RITESH_API_KEY", nil)
 	DefaultLang = getString("DEFAULT_LANG", "en")
 	DurationLimit = int(getInt64("DURATION_LIMIT", 4200))
 	LeaveOnDemoted = getBool("LEAVE_ON_DEMOTED", false)
