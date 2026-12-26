@@ -12,7 +12,7 @@ import (
 
 	"github.com/Laky-64/gologging"
 	"github.com/amarnathcjd/gogram/telegram"
-	typetube "github.com/playeon/typetube-go"
+	typetube "github.com/playeon/TypeTube-Go"
 
 	"main/internal/config"
 	state "main/internal/core/models"
@@ -229,31 +229,55 @@ func (t *TypeTubePlatform) fetchAndSave(
 	return lastErr
 }
 
-// typeTubeDownloadWithKey runs one resolve+download with a single key. ctx
-// stops it as soon as another platform wins the race.
+// typeTubeDownloadWithKey runs one resolve+download with a single key. The
+// SDK calls don't take a context, so they run in a goroutine: if ctx is
+// canceled first (another platform won the race) this returns right away
+// and the leftover file is removed once the SDK call finishes.
 func typeTubeDownloadWithKey(
 	ctx context.Context,
 	key, input, path string,
-) (err error) {
+) error {
 	ctx, cancel := context.WithTimeout(ctx, typeTubeTimeout)
 	defer cancel()
 
-	defer func() {
-		if r := recover(); r != nil {
-			err = fmt.Errorf("typetube sdk panic: %v", r)
+	done := make(chan error, 1)
+	go func() {
+		defer func() {
+			if r := recover(); r != nil {
+				done <- fmt.Errorf("typetube sdk panic: %v", r)
+			}
+		}()
+
+		client := typetube.NewClient(typetube.ClientOptions{
+			APIKey:    key,
+			Transport: "rpc",
+		})
+		defer client.Close()
+
+		media, err := client.Resolve(input, nil)
+		if err != nil {
+			done <- fmt.Errorf("resolve: %w", err)
+			return
 		}
+
+		_, err = media.DownloadAudio(typetube.DownloadOptions{
+			Output: path,
+		})
+		if err != nil {
+			done <- fmt.Errorf("download: %w", err)
+			return
+		}
+		done <- nil
 	}()
 
-	client := typetube.NewClient(typetube.WithAPIKey(key))
-	defer client.Close()
-
-	track, err := client.Resolve(ctx, input)
-	if err != nil {
-		return fmt.Errorf("resolve: %w", err)
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		go func() {
+			<-done
+			os.Remove(path)
+		}()
+		return ctx.Err()
 	}
-
-	if _, err = client.DownloadAudio(ctx, track, path); err != nil {
-		return fmt.Errorf("download: %w", err)
-	}
-	return nil
 }
