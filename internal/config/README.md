@@ -41,6 +41,7 @@ These must be set for the bot to start.
 | `SPOTIFY_CLIENT_SECRET` | `None` | Spotify API Client Secret for metadata resolution. |
 | `FALLEN_API_KEY` | `""` | API Key for [Fallen API](https://beta.fallenapi.fun) YouTube downloader. |
 | `FALLEN_API_URL` | `https://beta.fallenapi.fun` | Base URL for Fallen API. |
+| `TYPETUBE_API_KEY` | `""` | [TypeTube](https://github.com/playeon/TypeTube-Go) key(s) for YouTube audio download. Several keys: comma separated. |
 
 ## 🛠️ Bot Behavior & Limits
 
