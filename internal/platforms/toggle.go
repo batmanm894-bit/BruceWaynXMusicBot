@@ -102,6 +102,7 @@ func ResolvePlatformName(input string) (state.PlatformName, bool) {
 		"shruti":   "shrutiapi",
 		"fallen":   "fallenapi",
 		"ritesh":   "riteshapi",
+		"tt":       "typetube",
 		"jiosaavn": "saavn",
 		"direct":   "directstream",
 		"tg":       "telegram",

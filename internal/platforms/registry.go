@@ -327,7 +327,7 @@ func Download(
 // video-capable platform (YtDlp, ShrutiAPI, Telegram) for a /vplay request.
 func platformSupportsVideo(p state.Platform) bool {
 	switch p.Name() {
-	case PlatformFallenApi, PlatformSoundCloud, PlatformSaavn, PlatformRiteshAPI:
+	case PlatformFallenApi, PlatformSoundCloud, PlatformSaavn, PlatformRiteshAPI, PlatformTypeTube:
 		return false
 	default:
 		return true
@@ -417,7 +417,7 @@ func raceDelayFor(p state.Platform, i int) time.Duration {
 	switch p.Name() {
 	case PlatformShrutiAPI:
 		return 0
-	case PlatformFallenApi, PlatformSaavn, PlatformRiteshAPI:
+	case PlatformFallenApi, PlatformSaavn, PlatformRiteshAPI, PlatformTypeTube:
 		if ShrutiAPICoolingDown() || IsDisabled(PlatformShrutiAPI) {
 			return 0
 		}
