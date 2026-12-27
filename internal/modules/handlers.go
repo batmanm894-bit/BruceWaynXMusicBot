@@ -634,6 +634,7 @@ var cbHandlers = []CbHandlerDef{
 	{Pattern: "^rtmp_stop$", Handler: rtmpStopCallbackHandler},
 
 	{Pattern: `^room:-?\d+:\w+$`, Handler: roomHandle},
+	{Pattern: `^rm:\w+$`, Handler: roomButtonHandler},
 	{Pattern: "progress", Handler: emptyCBHandler},
 	{Pattern: "^(set|info):", Handler: settingsCallbackHandler},
 }
