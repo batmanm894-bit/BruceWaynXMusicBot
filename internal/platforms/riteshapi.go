@@ -177,6 +177,15 @@ func (r *RiteshAPIPlatform) fetchAndSave(
 		)
 
 		resp, err := riteshClient.R().SetContext(ctx).Get(apiReqURL)
+		// 502/503/504 are usually momentary: retry once after a short pause.
+		if err == nil && resp.StatusCode() >= 502 && resp.StatusCode() <= 504 {
+			select {
+			case <-time.After(2 * time.Second):
+			case <-ctx.Done():
+				return ctx.Err()
+			}
+			resp, err = riteshClient.R().SetContext(ctx).Get(apiReqURL)
+		}
 		if err != nil {
 			if errors.Is(err, context.Canceled) ||
 				errors.Is(err, context.DeadlineExceeded) {
