@@ -164,12 +164,22 @@ func GetPlayMarkup(chatID int64, r *RoomState, queued bool) tg.ReplyMarkup {
 		styleBtn(autoplayLabel, prefix+"autoplay_toggle", autoplayColour),
 	)
 
+	// "Join Room" only while the Room is on in this chat.
+	if RoomURL != nil {
+		if link := RoomURL(chatID); link != "" {
+			btn.AddRow(tg.Button.URL("🎧 Join Room", link))
+		}
+	}
+
 	btn.AddRow(
 		styleBtn(F(chatID, "CLOSE_BTN"), "close", "blue"),
 	)
 
 	return btn.Build()
 }
+
+// RoomURL is set by the modules package (core can't import it).
+var RoomURL func(chatID int64) string
 
 func GetGroupHelpKeyboard(chatID int64) *tg.ReplyInlineMarkup {
 	return tg.NewKeyboard().
