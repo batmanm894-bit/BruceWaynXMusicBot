@@ -113,6 +113,7 @@ func startHTTPServer() {
 	go func() {
 		addr := "0.0.0.0:" + config.Port
 		mux := http.NewServeMux()
+		modules.RegisterRoom(mux)
 
 		mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) {
 			w.WriteHeader(http.StatusOK)
