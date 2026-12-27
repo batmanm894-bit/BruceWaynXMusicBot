@@ -405,6 +405,11 @@ var handlers = []MsgHandlerDef{
 		Filters: []telegram.Filter{superGroupFilter, authFilter},
 	},
 	{
+		Pattern: "room",
+		Handler: roomCommandHandler,
+		Filters: []telegram.Filter{superGroupFilter, authFilter},
+	},
+	{
 		Pattern: "jump",
 		Handler: jumpHandler,
 		Filters: []telegram.Filter{superGroupFilter, authFilter},
