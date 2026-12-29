@@ -272,7 +272,7 @@ func typeTubeDownloadWithKey(
 
 		client := typetube.NewClient(typetube.ClientOptions{
 			APIKey:    key,
-			Transport: "rest",
+			Transport: "rpc",
 		})
 		defer client.Close()
 
