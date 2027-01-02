@@ -276,15 +276,19 @@ func typeTubeDownloadWithKey(
 		})
 		defer client.Close()
 
+		began := time.Now()
 		media, err := client.Resolve(input, nil)
+		gologging.Info(fmt.Sprintf("TypeTube resolve took %.1fs", time.Since(began).Seconds()))
 		if err != nil {
 			done <- fmt.Errorf("resolve: %w", err)
 			return
 		}
 
+		began = time.Now()
 		_, err = media.DownloadAudio(typetube.DownloadOptions{
 			Output: path,
 		})
+		gologging.Info(fmt.Sprintf("TypeTube download took %.1fs", time.Since(began).Seconds()))
 		if err != nil {
 			done <- fmt.Errorf("download: %w", err)
 			return
